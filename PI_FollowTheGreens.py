@@ -6,6 +6,12 @@
 #
 from traceback import print_exc
 from typing import Any
+import os
+import sys
+
+_THIS_DIR = os.path.dirname(os.path.abspath(__file__))  # .../PythonPlugins
+if _THIS_DIR not in sys.path:
+    sys.path.insert(0, _THIS_DIR)
 
 try:
     import xp
