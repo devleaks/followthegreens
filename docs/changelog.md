@@ -1,6 +1,8 @@
 
 # Current, X-Plane 12 Only
 
+- [2.2.1](https://github.com/devleaks/followthegreens/releases) - 28-NOV-2026 - Added explicitely followthegreens path to python sys.path for XPPython3 new subfolder per plugin structure.
+
 - [2.2.0](https://github.com/devleaks/followthegreens/releases) - 10-FEB-2026 - Follow the greens monitors aircraft taxi speed and advise to speed up or slow down.
 
 ## Releases 2.0.0 to 2.2.0 are internal development releases
