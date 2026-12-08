@@ -30,6 +30,7 @@ from .nato import phonetic, toml_dumps
 PREFERENCE_FILE_NAME = "followthegreens.prf"  # followthegreens.toml
 STATS_FILE_NAME = "ftgstats.txt"
 VERSION = "VERSION"
+AIRPORT_TOO_FAR = 5000  # meters
 
 
 class FollowTheGreens:
@@ -552,6 +553,7 @@ VERSION = "{__VERSION__}"
                 logger.debug("no aircraft")
                 return Error("We could not locate your aircraft.")
             pos = self.aircraft.position()
+            logger.debug(f"..aircraft at {pos}..")
 
             airport = self.aircraft.airport(pos)
 
@@ -596,10 +598,12 @@ VERSION = "{__VERSION__}"
             pos = self.aircraft.position()
             apt_dist = distance(Point(pos[0], pos[1]), Point(apt_loc[0], apt_loc[1]))
             logger.debug(f"airport location at {round(apt_dist, 1)}m from aircraft (pos={pos})")
-            if apt_dist > 10000:
-                logger.warning(f"airport location at {round(apt_dist, 1)}m from aircraft")
+            if apt_dist > AIRPORT_TOO_FAR:  # m
+                logger.warning(f"airport location at {round(apt_dist, 1)}m from aircraft, cancelling airport")
+                self.airport = None
+                return Error("airport too far")
         else:
-            logger.debug(f"airport location {apt_loc}")
+            logger.warning(f"airport location {apt_loc}")
 
         # Info 3
         self.inc(self.airport.icao)
