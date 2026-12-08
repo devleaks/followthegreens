@@ -228,6 +228,7 @@ RESPECT_CONSTRAINTS = True  # set to True at your own risk
 SAY_ROUTE = True  # Print route on pop up display and speak it orally.
 LEVEL4 = 0  # ASMGCS LEVEL 4 Compliance steps (highly experimental, DO NOT CHANGE.)
 
+AIRPORT_TOO_FAR = 5000  # meters
 
 # GeoJSON FtG Properties
 # Attempt to normalize them...

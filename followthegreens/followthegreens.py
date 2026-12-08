@@ -19,6 +19,7 @@ except ImportError:
 from .version import __VERSION__
 from .globals import logger, get_global, Status, Error, NoError
 from .globals import INTERNAL_CONSTANTS, FTG_STATUS, MOVEMENT, RABBIT_MODE, RUNWAY_BUFFER_WIDTH, SAY_ROUTE, DISTANCE_TO_RAMPS, GOOD
+from .globals import AIRPORT_TOO_FAR
 from .geo import distance, Point
 from .aircraft import Aircraft
 from .airport import Airport
@@ -27,10 +28,10 @@ from .lights import LightString
 from .ui import UI_BUTTON, UIIM, FTG_COMMANDS
 from .nato import phonetic, toml_dumps
 
+
 PREFERENCE_FILE_NAME = "followthegreens.prf"  # followthegreens.toml
 STATS_FILE_NAME = "ftgstats.txt"
 VERSION = "VERSION"
-AIRPORT_TOO_FAR = 5000  # meters
 
 
 class FollowTheGreens:
