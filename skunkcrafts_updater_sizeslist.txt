@@ -19,9 +19,9 @@ followthegreens/cars/xcsl/credits.html|596
 followthegreens/cars/xcsl/x-csl-info.info|101
 followthegreens/cars/xcsl/xsb_aircraft.txt|263
 followthegreens/cursor.py|71539
-followthegreens/followthegreens.py|48512
+followthegreens/followthegreens.py|48517
 followthegreens/geo.py|11693
-followthegreens/globals.py|18805
+followthegreens/globals.py|18838
 followthegreens/graph.py|27424
 followthegreens/lights.py|73517
 followthegreens/lights/amber.obj|1877
