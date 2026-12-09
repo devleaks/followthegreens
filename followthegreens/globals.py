@@ -359,16 +359,16 @@ class INDICATOR(IntEnum):
 # These are global default values, only used if no other value if found.
 LIGHTS_AHEAD = 0  # Number of lights in front of rabbit. If 0, lights all lights up to next stopbar or destination.
 RABBIT_LENGTH = 12  # number of lights that blink in front of aircraft
-RABBIT_SPEED = 0.166  # sec duration of "off" light in rabbit
+RABBIT_SPEED = -10  # pulse progression speed for rabbit (negative values are # of frames)
 
 # Rabbit length and speed variation for each indication
 # Base length and speed depends on airport/aircraft
 FTG_SPEED_PARAMS = {  # [#lights_in_rabbit(int), #secs_for_one_light(float)]
-    RABBIT_MODE.FASTEST: [2, 0.3],  # accelerate (long and fast)
-    RABBIT_MODE.FASTER: [1, 0.6],  # go faster (same length, faster)
-    RABBIT_MODE.MED: [1, 1],  # normal
-    RABBIT_MODE.SLOWER: [1, 2],  # slow down (same length, slower)
-    RABBIT_MODE.SLOWEST: [0.5, 1.5],  # slow down (short and slow)
+    RABBIT_MODE.FASTEST: [2, 0.3, 4],  # accelerate (long and fast)
+    RABBIT_MODE.FASTER: [1, 0.6, 6],  # go faster (same length, faster)
+    RABBIT_MODE.MED: [1, 1, 8],  # normal
+    RABBIT_MODE.SLOWER: [1, 2, 11],  # slow down (same length, slower)
+    RABBIT_MODE.SLOWEST: [0.5, 1.5, 14],  # slow down (short and slow)
 }
 
 
@@ -389,6 +389,7 @@ class LIGHT_TYPE(StrEnum):  # DO NOT CHANGE
     RUNWAY_GUARD = "RUNWAY_GUARD"  # runway entry guard light  (wigwag)
     RUNWAY = "RUNWAY"  # runway alternating green
     RUNWAY_ALT = "RUNWAY_ALT"  # runway alternating yellow
+    PULSE = "PULSE"
     # ACTIVE_DEP = "ACTIVE_DEP"  # current edge is active for departure
     # ACTIVE_ARR = "ACTIVE_ARR"
     # ACTIVE_ILS = "ACTIVE_ILS"
@@ -411,6 +412,7 @@ LIGHT_TYPE_OBJFILES = {
     LIGHT_TYPE.RUNWAY_GUARD: "runway.obj",
     LIGHT_TYPE.RUNWAY: "green.obj",  # taxiway lead-in/out lights, alternating green/amber, should be unidirectional
     LIGHT_TYPE.RUNWAY_ALT: "amber.obj",  # same
+    LIGHT_TYPE.PULSE: "pulse.obj",
     # LIGHT_TYPE.ACTIVE_DEP: "green.obj",
     # LIGHT_TYPE.ACTIVE_ARR: "green.obj",
     # LIGHT_TYPE.ACTIVE_ILS: "green.obj",
@@ -433,6 +435,7 @@ LIGHT_TYPE_OBJFILES_TAXIWAY = {
     LIGHT_TYPE.RUNWAY_GUARD: "runway.obj",
     LIGHT_TYPE.RUNWAY: "taxi_g.obj",  # taxiway lead-in/out lights, alternating green/amber, should be unidirectional
     LIGHT_TYPE.RUNWAY_ALT: "taxi_y.obj",  # same
+    LIGHT_TYPE.PULSE: "taxiway_pulse.obj",
     # LIGHT_TYPE.ACTIVE_DEP: "green.obj",
     # LIGHT_TYPE.ACTIVE_ARR: "green.obj",
     # LIGHT_TYPE.ACTIVE_ILS: "green.obj",

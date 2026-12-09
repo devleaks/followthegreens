@@ -1,0 +1,57 @@
+I
+800
+OBJ
+
+# The stop bar: six red lamps 3 m apart across the taxiway, each built as
+# the green lead-on light is (taxi_lead_on_green.obj): a bright lamp and
+# spill by day, taxi_r with a gentle lamp and spill by night.
+
+POINT_COUNTS 0 0 0 0
+
+ATTR_LOD 0 3000
+
+# Day.
+ANIM_begin
+ANIM_hide 0 0.4999 zoal_ftg/taxi_lights/daylight
+LIGHT_PARAM spot_params_bb_day_pm -7.500 0.15 0 1.0 0.023 0.009 10000cd 0 0 0 1
+LIGHT_PARAM spot_params_sp_day_pm -7.500 0.30 0 1.0 0.023 0.009 1 2000cd 0 0 0 1
+LIGHT_PARAM spot_params_bb_day_pm -4.500 0.15 0 1.0 0.023 0.009 10000cd 0 0 0 1
+LIGHT_PARAM spot_params_sp_day_pm -4.500 0.30 0 1.0 0.023 0.009 1 2000cd 0 0 0 1
+LIGHT_PARAM spot_params_bb_day_pm -1.500 0.15 0 1.0 0.023 0.009 10000cd 0 0 0 1
+LIGHT_PARAM spot_params_sp_day_pm -1.500 0.30 0 1.0 0.023 0.009 1 2000cd 0 0 0 1
+LIGHT_PARAM spot_params_bb_day_pm 1.500 0.15 0 1.0 0.023 0.009 10000cd 0 0 0 1
+LIGHT_PARAM spot_params_sp_day_pm 1.500 0.30 0 1.0 0.023 0.009 1 2000cd 0 0 0 1
+LIGHT_PARAM spot_params_bb_day_pm 4.500 0.15 0 1.0 0.023 0.009 10000cd 0 0 0 1
+LIGHT_PARAM spot_params_sp_day_pm 4.500 0.30 0 1.0 0.023 0.009 1 2000cd 0 0 0 1
+LIGHT_PARAM spot_params_bb_day_pm 7.500 0.15 0 1.0 0.023 0.009 10000cd 0 0 0 1
+LIGHT_PARAM spot_params_sp_day_pm 7.500 0.30 0 1.0 0.023 0.009 1 2000cd 0 0 0 1
+ANIM_end
+
+# Night.
+ANIM_begin
+ANIM_hide 0.5 1 zoal_ftg/taxi_lights/daylight
+LIGHT_NAMED taxi_r -7.500 0.08 0
+LIGHT_NAMED taxi_r_halo -7.500 0.05 0
+LIGHT_PARAM spot_params_bb_day_pm -7.500 0.15 0 1.0 0.023 0.009 400cd 0 0 0 1
+LIGHT_PARAM spot_params_sp_day_pm -7.500 0.30 0 1.0 0.023 0.009 1 150cd 0 0 0 1
+LIGHT_NAMED taxi_r -4.500 0.08 0
+LIGHT_NAMED taxi_r_halo -4.500 0.05 0
+LIGHT_PARAM spot_params_bb_day_pm -4.500 0.15 0 1.0 0.023 0.009 400cd 0 0 0 1
+LIGHT_PARAM spot_params_sp_day_pm -4.500 0.30 0 1.0 0.023 0.009 1 150cd 0 0 0 1
+LIGHT_NAMED taxi_r -1.500 0.08 0
+LIGHT_NAMED taxi_r_halo -1.500 0.05 0
+LIGHT_PARAM spot_params_bb_day_pm -1.500 0.15 0 1.0 0.023 0.009 400cd 0 0 0 1
+LIGHT_PARAM spot_params_sp_day_pm -1.500 0.30 0 1.0 0.023 0.009 1 150cd 0 0 0 1
+LIGHT_NAMED taxi_r 1.500 0.08 0
+LIGHT_NAMED taxi_r_halo 1.500 0.05 0
+LIGHT_PARAM spot_params_bb_day_pm 1.500 0.15 0 1.0 0.023 0.009 400cd 0 0 0 1
+LIGHT_PARAM spot_params_sp_day_pm 1.500 0.30 0 1.0 0.023 0.009 1 150cd 0 0 0 1
+LIGHT_NAMED taxi_r 4.500 0.08 0
+LIGHT_NAMED taxi_r_halo 4.500 0.05 0
+LIGHT_PARAM spot_params_bb_day_pm 4.500 0.15 0 1.0 0.023 0.009 400cd 0 0 0 1
+LIGHT_PARAM spot_params_sp_day_pm 4.500 0.30 0 1.0 0.023 0.009 1 150cd 0 0 0 1
+LIGHT_NAMED taxi_r 7.500 0.08 0
+LIGHT_NAMED taxi_r_halo 7.500 0.05 0
+LIGHT_PARAM spot_params_bb_day_pm 7.500 0.15 0 1.0 0.023 0.009 400cd 0 0 0 1
+LIGHT_PARAM spot_params_sp_day_pm 7.500 0.30 0 1.0 0.023 0.009 1 150cd 0 0 0 1
+ANIM_end

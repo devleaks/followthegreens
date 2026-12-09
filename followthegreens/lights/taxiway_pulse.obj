@@ -1,0 +1,14 @@
+I
+800
+OBJ
+
+POINT_COUNTS 0 0 0 0
+
+ATTR_LOD 0 3000
+
+LIGHT_PARAM spot_params_bb_day_pm 0 0.20 0 0.0 1.0 0.26 40000cd 0 0 0 1
+LIGHT_PARAM spot_params_sp_day_pm 0 0.30 0 0.0 1.0 0.26 1 6000cd 0 0 0 1
+
+# Night.
+# LIGHT_PARAM spot_params_bb_day_pm 0 0.20 0 0.0 1.0 0.26 3000cd 0 0 0 1
+# LIGHT_PARAM spot_params_sp_day_pm 0 0.30 0 0.0 1.0 0.26 1 600cd 0 0 0 1

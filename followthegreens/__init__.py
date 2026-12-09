@@ -28,6 +28,6 @@ from .globals import (
     FTG_INDICATOR,
     RABBIT_MODE,
 )
-from .airport import REQUIRED_XPLANE_AIRPORTS
+from .airport import REQUIRED_XPLANE_AIRPORTS, REQUIRED_XPLANE_APT_CONVERT
 from .followthegreens import FollowTheGreens
 from .showtaxiways import ShowTaxiways

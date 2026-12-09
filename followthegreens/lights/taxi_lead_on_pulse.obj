@@ -1,0 +1,29 @@
+I
+800
+OBJ
+
+# The running pulse over a green lead-on light: one brighter lamp the plugin
+# moves from green to green, away from the aircraft, so the route can be told
+# from the airport's own centreline lights, which never move. Built like
+# taxi_lead_on_green.obj, a little higher so it sits over the steady lamp.
+#
+# zoal_ftg/taxi_lights/daylight, set per instance, picks the day or the night
+# lamp: day above one half.
+
+POINT_COUNTS 0 0 0 0
+
+ATTR_LOD 0 3000
+
+# Day.
+ANIM_begin
+ANIM_hide 0 0.4999 zoal_ftg/taxi_lights/daylight
+LIGHT_PARAM spot_params_bb_day_pm 0 0.20 0 0.0 1.0 0.26 40000cd 0 0 0 1
+LIGHT_PARAM spot_params_sp_day_pm 0 0.30 0 0.0 1.0 0.26 1 6000cd 0 0 0 1
+ANIM_end
+
+# Night.
+ANIM_begin
+ANIM_hide 0.5 1 zoal_ftg/taxi_lights/daylight
+LIGHT_PARAM spot_params_bb_day_pm 0 0.20 0 0.0 1.0 0.26 3000cd 0 0 0 1
+LIGHT_PARAM spot_params_sp_day_pm 0 0.30 0 0.0 1.0 0.26 1 600cd 0 0 0 1
+ANIM_end

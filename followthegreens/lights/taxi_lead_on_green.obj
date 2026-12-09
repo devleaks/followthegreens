@@ -1,0 +1,38 @@
+I
+800
+OBJ
+
+# A green lead-on light built the way X-Plane's police car builds its blue
+# lamps (default scenery/1000 roads/objects/cars_EU/dynamic/police_1.obj): a
+# daylight billboard for the lamp you see, and a daylight spill that throws
+# its colour on the pavement round it. Colours at most 1, or X-Plane refuses
+# the light.
+#
+# zoal_ftg/taxi_lights/daylight, set per instance by the plugin to one less
+# the sim's airport light level, picks the set: by day a lamp bright enough
+# to see in sunlight, by night X-Plane's own taxi_g with a gentle lamp and
+# spill, a little brighter than the airport's centreline so the route shows.
+#
+# The running pulse is taxi_lead_on_pulse.obj, moved from green to green.
+
+POINT_COUNTS 0 0 0 0
+
+# Drawn to 3 km: with no LOD of its own X-Plane sizes the draw distance by the
+# geometry, and lights alone have none, so only the nearest showed.
+ATTR_LOD 0 3000
+
+# Day.
+ANIM_begin
+ANIM_hide 0 0.4999 zoal_ftg/taxi_lights/daylight
+LIGHT_PARAM spot_params_bb_day_pm 0 0.15 0 0.0 1.0 0.26 10000cd 0 0 0 1
+LIGHT_PARAM spot_params_sp_day_pm 0 0.30 0 0.0 1.0 0.26 1 2000cd 0 0 0 1
+ANIM_end
+
+# Night.
+ANIM_begin
+ANIM_hide 0.5 1 zoal_ftg/taxi_lights/daylight
+LIGHT_NAMED taxi_g 0 0.08 0
+LIGHT_NAMED taxi_g_halo 0 0.05 0
+LIGHT_PARAM spot_params_bb_day_pm 0 0.15 0 0.0 1.0 0.26 400cd 0 0 0 1
+LIGHT_PARAM spot_params_sp_day_pm 0 0.30 0 0.0 1.0 0.26 1 150cd 0 0 0 1
+ANIM_end

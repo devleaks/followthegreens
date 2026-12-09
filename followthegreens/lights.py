@@ -378,14 +378,16 @@ class LightString:
     #    (108-75)*distance_between_green_lights
     # No need for sophisticated calculation. Error is at most distance_between_green_lights.
 
-    def __init__(self, airport, aircraft, ui, preferences: dict = {}, has_light: bool = True, use_taxiway_lights: bool = False):
+    def __init__(self, airport, aircraft, ui, preferences: dict = {}, has_light: bool = True, use_taxiway_lights: bool = False, fr: float = 0.0):
         self.airport = airport  # get some lighting preference from there
         self.aircraft = aircraft  # get some rabbit preference from there
         self.prefs = preferences  # get FtG preference from there
         self.light_objects = LIGHT_TYPE_OBJFILES_TAXIWAY if use_taxiway_lights else LIGHT_TYPE_OBJFILES
+        self.fr = fr
 
         self.lights = []  # all green lights from start to destination indexed from 0 to len(lights)
         self.stopbars = []  # Keys of this dict are green light indices.
+        self.pulseLightInstance = None
         self.currentSegment = NO_SEGMENT
         self.rabbitIdx = 0
         self.rabbitCanRun = False
@@ -1179,7 +1181,9 @@ class LightString:
         #          self.num_rabbit_lights,              self.rabbit_duration,            , self.num_lights_ahead
         new_rl = int(max(self.rabbit_length * adjustment[0], 1)) if self.rabbit_length > 0 else 0
         new_la = int(max(self.lights_ahead * adjustment[0], 1)) if self.lights_ahead > 0 else 0
-        return new_rl, self.rabbit_speed * adjustment[1], new_la
+        if self.fr > 0 and len(adjustment) > 2:
+            logger.debug(f"new rabbit duration {round(adjustment[2] /self.fr, 2)} s")
+        return new_rl, - adjustment[2], new_la
 
     def changeRabbit(self, length: int, duration: float, ahead: int):
         if not self.hasRabbit():
@@ -1190,6 +1194,22 @@ class LightString:
 
     def setNewLastLit(self, newLastLit: int):
         self.newLastLit = newLastLit
+
+    def pulse(self, light):
+        if LIGHT_TYPE.PULSE not in self.lightTypes:
+            logger.warning("no object")
+            return
+        if light.xyz is None:
+            logger.warning("no position")
+            return
+        if self.pulseLightInstance is None:
+            self.pulseLightInstance = xp.createInstance(self.lightTypes[LIGHT_TYPE.PULSE].obj, [])
+        xp.instanceSetPosition(self.pulseLightInstance, light.xyz, [])
+
+    def pulseOff(self):
+        if self.pulseLightInstance is not None:
+            xp.destroyInstance(self.pulseLightInstance)
+            self.pulseLightInstance = None
 
     def rabbitFLCB(self, elapsedSinceLastCall, elapsedTimeSinceLastFlightLoop, counter, inRefcon):
         # pylint: disable=unused-argument
@@ -1242,6 +1262,7 @@ class LightString:
     def stopFlightLoop(self):
         if self.rabbitRunning and self.flrabbit is not None:
             xp.destroyFlightLoop(self.flrabbit)
+            self.pulseOff()
             self.rabbitRunning = False
             self.flrabbit = None
             logger.debug("rabbit stopped")
@@ -1288,7 +1309,7 @@ class LightString:
             return
         now = datetime.now()
         delay = (now - self.last_updated).total_seconds()
-        if delay < MAX_UPDATE_FREQUENCY:
+        if not self.manual_mode and delay < MAX_UPDATE_FREQUENCY:
             logger.debug(f"must wait {round(MAX_UPDATE_FREQUENCY - delay, 2)} seconds before changing rabbit")
             return
 
@@ -1317,7 +1338,7 @@ class LightString:
 
     def manualRabbitMode(self, mode: RABBIT_MODE):
         self.manual_mode = True
-        logger.debug("manual rabbit mode")
+        logger.debug(f"manual rabbit mode {mode}")
         self.rabbitMode = mode
 
     def automaticRabbitMode(self):
@@ -1550,12 +1571,13 @@ class LightString:
         if self.num_rabbit_lights > 0:
             curr = start + (self.rabbitIdx % self.num_rabbit_lights)
             if curr < rabbitNose:
-                self.lights[curr].off()
+                # self.lights[curr].off()
+                self.pulse(self.lights[curr])
 
         self.rabbitIdx += 1
 
-        # debugging negative duration is not limited
-        return max(self.rabbit_duration, HARDCODED_MIN_TIME) if self.rabbit_duration > 0 else abs(self.rabbit_duration)
+        # negative duration is not limited
+        return self.rabbit_duration  # max(self.rabbit_duration, HARDCODED_MIN_TIME) if self.rabbit_duration > 0 else abs(self.rabbit_duration)
 
     # SHOW TAXIWAY NETWORK
     #

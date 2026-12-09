@@ -5,6 +5,7 @@ ALPHA
 4.0.0 - 08-DEC-2026 - Revise where to display green lights, brighter strobe light.
 
 BETA - Need testing, reliable, kinda release candidate
+3.1.0 -  09-DEC-2026 - New pulsing light rather than "off" light
 3.0.16 - 08-DEC-2026 - Added Follow me car, updated to imGui UI, requires XPPython3 4.8.
 
 RELEASED

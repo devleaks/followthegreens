@@ -40,6 +40,7 @@ from followthegreens import (
     __NAME__,
     __DESCRIPTION__,
     REQUIRED_XPLANE_AIRPORTS,
+    REQUIRED_XPLANE_APT_CONVERT,
     FollowTheGreens,
     ShowTaxiways,
     RABBIT_MODE,
@@ -83,6 +84,17 @@ try:
         print(f"xplane_airports requesting version {REQUIRED_XPLANE_AIRPORTS}")
 except ModuleNotFoundError:
     missing_modules.append(f"git+https://github.com/devleaks/xplane_airports.git@{REQUIRED_XPLANE_AIRPORTS}")
+
+try:
+    import xplane_apt_convert
+
+    v = version("xplane_apt_convert")
+    print(f"xplane_airports version {v}")
+    if v < REQUIRED_XPLANE_APT_CONVERT:  # should use packaging.version
+        missing_modules.append(f"git+https://github.com/devleaks/xplane_apt_convert.git@{REQUIRED_XPLANE_APT_CONVERT}")
+        print(f"xplane_airports requesting version {REQUIRED_XPLANE_AIRPORTS}")
+except ModuleNotFoundError:
+    missing_modules.append(f"git+https://github.com/devleaks/xplane_apt_convert.git@{REQUIRED_XPLANE_APT_CONVERT}")
 
 # Produces additional debugging information in XPPython3Log.txt file if set to True
 SHOW_TRACE = True

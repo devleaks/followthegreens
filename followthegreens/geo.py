@@ -124,8 +124,11 @@ class FeatureCollection:
         return json.dumps(self.featureCollection())
 
     def save(self, filename):
-        with open(filename, "w") as fp:
-            json.dump(self.featureCollection(), fp, indent=2)
+        try:
+            with open(filename, "w") as fp:
+                json.dump(self.featureCollection(), fp, indent=2)
+        except Exception as e:
+            print(e)
 
 
 class Point(Feature):

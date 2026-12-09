@@ -1,3 +1,8 @@
+# The FM car, or more precisely, the position of the FM car on the path
+# is expressed as a value [0, 1], 0 being the start position, 1, the end position.
+# Leading the aircraft is moving the value from 0 to 1 in front of the aircraft.
+# Hence the historical name "Cursor".
+#
 from __future__ import annotations
 import os
 from dataclasses import dataclass, fields

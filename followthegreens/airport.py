@@ -51,7 +51,8 @@ from .route import Route
 SYSTEM_DIRECTORY = "."
 
 REQUIRED_XPLANE_AIRPORTS = "5.3.0"
-INSTALL_WITH_XPLANE_AIRPORTS = False
+REQUIRED_XPLANE_APT_CONVERT = "0.6.2"
+INSTALL_WITH_XPLANE_AIRPORTS = True
 
 
 # Add XP 12 location for Global Airports
@@ -62,6 +63,16 @@ DEFAULT_AIRPORTS_FILE = os.path.join(
     "Earth nav data",
     "apt.dat",
 )
+
+has_xplane_convert = False
+try:
+    from xplane_apt_convert import ParsedAirport, LineType, LineLightingType
+
+    has_xplane_convert = True
+except ImportError as e:
+    logger.error(f"import: {e}")
+    print("xplane_apt_convert not loaded")
+
 
 
 class Runway(Line):
@@ -238,6 +249,8 @@ class Airport:
         self.longitude = 0
         self.altitude = 0  # ASL, in meters
         self.loaded = False
+        self.parsed_apt = None
+        self.linear_features = []
         self.installed = False
         self.scenery_pack = False
         self.lines = []
@@ -504,8 +517,53 @@ class Airport:
             logger.warning("xplane_airports not installed")
         return False
 
-    def mkAirport(self) -> bool:
+    def mkParsedAirport(self, bezier_resolution: int = 20) -> bool:
+        if not has_xplane_convert or self.apt_data is None:
+            logger.debug(f"has no xplane convert")
+            return False
+        TAXIWAY_LINEAR_FEATURES = [
+            LineType.SOLID_YELLOW,
+            LineType.SOLID_YELLOW_WITH_BLACK_BORDER,
+            LineType.WIDE_SOLID_YELLOW,
+            LineType.WIDE_SOLID_YELLOW_WITH_BLACK_BORDER,
+            LineType.ILS_CRITICAL_CENTERLINE,
+            LineType.ILS_CRITICAL_CENTERLINE_WITH_BLACK_BORDER,
+            LineType.WIDE_ILS_CRITICAL_CENTERLINE,
+            LineType.WIDE_ILS_CRITICAL_CENTERLINE_WITH_BLACK_BORDER,
+        ]
+        TAXIWAY_LIGHT_FEATURES = [
+            LineLightingType.GREEN_BIDIRECTIONAL_LIGHTS,
+            LineLightingType.AMBER_UNIDIRECTIONAL_LIGHTS,
+            LineLightingType.ALTERNATING_AMBER_GREEN_BIDIRECTIONAL_LIGHTS,
+            LineLightingType.ALTERNATING_AMBER_GREEN_UNIDIRECTIONAL_LIGHTS
+        ]
+        self.parsed_apt = ParsedAirport(self.apt_data, bezier_resolution=bezier_resolution)
+        self.linear_features = [f for f in self.parsed_apt.linear_features
+            if f.painted_line_type in TAXIWAY_LINEAR_FEATURES or f.lighting_line_type in TAXIWAY_LIGHT_FEATURES]
+        tot = 0
+        for l in self.linear_features:
+            tot += len(l.coordinates)
+        logger.debug(f"parsed airport: {len(self.linear_features)}/{len(self.parsed_apt.linear_features)} linear features for {tot} points")
 
+    def snapLF(self, point: Point) -> Point:
+        MAX_SNAP = 20.0
+        if not has_xplane_convert:
+            return point
+        ret = point
+        dist = math.inf
+        for l in self.linear_features:
+            for c in l.coordinates:
+                p = Point(c[1], c[0])
+                d = distance(point, p)
+                if d < dist:
+                    dist = d
+                    ret = p
+        if dist < MAX_SNAP:
+            logger.debug(f"{round(dist, 1)}")
+            return ret
+        return point
+
+    def mkAirport(self) -> bool:
         # service roads
         roads = Graph("roads from xplane_airports")
         if self.apt_data is not None:
@@ -545,7 +603,7 @@ class Airport:
                 if src is not None and dst is not None:
                     cost = distance(src, dst)
                     edge = Edge(src=src, dst=dst, cost=0.0, direction="oneway" if e.one_way else "twoway", usage="road", name=e.name)
-                    edge.width_code = TAXIWAY_WIDTH_CODE(e.icao_width.value) if e.icao_width else "C"
+                    edge.width_code = TAXIWAY_WIDTH_CODE(e.icao_width.value if type(e.icao_width) == TAXIWAY_WIDTH_CODE else "C")
                     # Add active
                     if hasattr(e, "active_zones") and e.active_zones is not None:
                         for z in e.active_zones:
@@ -586,6 +644,8 @@ class Airport:
             self.ramps = ramps
             self.holds = holds
             self.installed = True
+            self.mkParsedAirport()
+
         return self.installed
 
     def loadFile(self, filename) -> bool:
