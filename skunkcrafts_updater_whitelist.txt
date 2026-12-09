@@ -1,9 +1,9 @@
 LICENSE|3164972148
-PI_FollowTheGreens.py|377186240
+PI_FollowTheGreens.py|172625603
 README.md|1583372665
-followthegreens/__init__.py|3939042963
+followthegreens/__init__.py|1473147500
 followthegreens/aircraft.py|2479665621
-followthegreens/airport.py|2026960165
+followthegreens/airport.py|472451065
 followthegreens/cars/indicator/indicator.obj|526491206
 followthegreens/cars/indicator/indicator.png|3889088292
 followthegreens/cars/xcsl/FMC.obj|1659598004
@@ -18,12 +18,12 @@ followthegreens/cars/xcsl/FMCglass.png|4260338456
 followthegreens/cars/xcsl/credits.html|3659499169
 followthegreens/cars/xcsl/x-csl-info.info|1772261579
 followthegreens/cars/xcsl/xsb_aircraft.txt|1351490319
-followthegreens/cursor.py|3644175770
-followthegreens/followthegreens.py|3489730390
-followthegreens/geo.py|2123571880
-followthegreens/globals.py|1257071610
+followthegreens/cursor.py|4039727550
+followthegreens/followthegreens.py|3618666284
+followthegreens/geo.py|3515318923
+followthegreens/globals.py|3144866931
 followthegreens/graph.py|3517959634
-followthegreens/lights.py|1335929034
+followthegreens/lights.py|23142793
 followthegreens/lights/amber.obj|2281468011
 followthegreens/lights/green.obj|833283030
 followthegreens/lights/lights.png|1859086726
@@ -41,4 +41,4 @@ followthegreens/se.py|3652223195
 followthegreens/showtaxiways.py|2113366716
 followthegreens/taxi.py|3365305459
 followthegreens/ui.py|3895455742
-followthegreens/version.py|1889782581
+followthegreens/version.py|3790403073
