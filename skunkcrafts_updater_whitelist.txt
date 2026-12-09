@@ -29,10 +29,12 @@ followthegreens/lights/green.obj|833283030
 followthegreens/lights/lights.png|1859086726
 followthegreens/lights/off_light.obj|3966519702
 followthegreens/lights/on_light.obj|154663482
+followthegreens/lights/pulse.obj|2467604191
 followthegreens/lights/red.obj|3631446016
 followthegreens/lights/runway.obj|3851598995
 followthegreens/lights/taxiway.obj|663299673
 followthegreens/lights/taxiway_alt.obj|2453200326
+followthegreens/lights/taxiway_pulse.obj|629774983
 followthegreens/lights/taxiway_red.obj|2795754834
 followthegreens/lights/white.obj|1415050574
 followthegreens/nato.py|2108547532
