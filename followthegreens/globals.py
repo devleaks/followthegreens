@@ -230,6 +230,7 @@ LEVEL4 = 0  # ASMGCS LEVEL 4 Compliance steps (highly experimental, DO NOT CHANG
 
 AIRPORT_TOO_FAR = 5000  # meters
 
+
 # GeoJSON FtG Properties
 # Attempt to normalize them...
 class FTGJSON(StrEnum):
@@ -368,7 +369,7 @@ FTG_SPEED_PARAMS = {  # [#lights_in_rabbit(int), #secs_for_one_light(float)]
 
 # These are global default values, only used if no other value if found.
 LIGHTS_AHEAD = 0  # Number of lights in front of rabbit. If 0, lights all lights up to next stopbar or destination.
-RABBIT_LENGTH = 12 * DISTANCE_BETWEEN_GREEN_LIGHTS # length of rabbit in front of aircraft
+RABBIT_LENGTH = 12 * DISTANCE_BETWEEN_GREEN_LIGHTS  # length of rabbit in front of aircraft
 RABBIT_SPEED = 5  # pulse duration in second for whole length
 
 
@@ -578,16 +579,18 @@ def minsec(t: float) -> str:
 #     os.makedirs(LOGDIRNAME, exist_ok=True)
 LOGFILENAME = "ftg_log.txt"
 
+
 def new_log() -> str:
     f = os.path.join(os.path.dirname(__file__), "..", LOGFILENAME)
     if os.path.exists(f):
         i = 0
         n = os.path.join(os.path.dirname(__file__), "..", f"ftg_log{i}.txt")
-        while(os.path.exists(n)):
+        while os.path.exists(n):
             i += 1
             n = os.path.join(os.path.dirname(__file__), "..", f"ftg_log{i}.txt")
         os.rename(f, n)
     return f
+
 
 LOGGING_LEVEL = logging.INFO  # can be modified by preference
 logging.basicConfig(

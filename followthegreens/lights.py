@@ -368,7 +368,9 @@ class Stopbar:
             light.destroy()
         logger.debug(f"stop bar at {self.lightStringIndex} destroyed")
 
+
 NO_SEGMENT = -1
+
 
 class LightString:
     # Note to self:
@@ -1614,7 +1616,7 @@ class LightString:
 
         self.rabbitIdx += 1
 
-        return - self.rabbit_duration
+        return -self.rabbit_duration
 
     # SHOW TAXIWAY NETWORK
     #

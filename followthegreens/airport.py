@@ -74,7 +74,6 @@ except ImportError as e:
     print("xplane_apt_convert not loaded")
 
 
-
 class Runway(Line):
 
     INSIDE = 50  # m
@@ -535,11 +534,10 @@ class Airport:
             LineLightingType.GREEN_BIDIRECTIONAL_LIGHTS,
             LineLightingType.AMBER_UNIDIRECTIONAL_LIGHTS,
             LineLightingType.ALTERNATING_AMBER_GREEN_BIDIRECTIONAL_LIGHTS,
-            LineLightingType.ALTERNATING_AMBER_GREEN_UNIDIRECTIONAL_LIGHTS
+            LineLightingType.ALTERNATING_AMBER_GREEN_UNIDIRECTIONAL_LIGHTS,
         ]
         self.parsed_apt = ParsedAirport(self.apt_data, bezier_resolution=bezier_resolution)
-        self.linear_features = [f for f in self.parsed_apt.linear_features
-            if f.painted_line_type in TAXIWAY_LINEAR_FEATURES or f.lighting_line_type in TAXIWAY_LIGHT_FEATURES]
+        self.linear_features = [f for f in self.parsed_apt.linear_features if f.painted_line_type in TAXIWAY_LINEAR_FEATURES or f.lighting_line_type in TAXIWAY_LIGHT_FEATURES]
         tot = 0
         for l in self.linear_features:
             tot += len(l.coordinates)

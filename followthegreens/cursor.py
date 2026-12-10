@@ -1075,7 +1075,7 @@ class Cursor(Vehicle):
                 self.addRoute(
                     route_part=RoutePart(route=self.route.smoothRoute, index=light.srIndex, distance=light.distFromsrIndex, comment="join on route, aircraft at rest")
                 )  # otherwise, we are at start of route
-            else: # at light 0
+            else:  # at light 0
                 distFrom0 = join_sr_route[-1].getProp(SMOOTH_ROUTE.TURN_TANGENT.value)
                 self.addRoute(
                     route_part=RoutePart(route=self.route.smoothRoute, index=0, distance=distFrom0, comment=f"join on route at {round(distFrom0, 1)}m from start, aircraft at rest")
@@ -1310,7 +1310,6 @@ class Cursor(Vehicle):
                     work_msg += ", already stopped"
             else:
                 fmcar_speed = 0.0
-
 
         if acf_dist > drange[1]:  # does the car need to slow down because too far?
             range_factor = 1

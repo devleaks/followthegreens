@@ -28,7 +28,6 @@ from .lights import LightString
 from .ui import UI_BUTTON, UIIM, FTG_COMMANDS
 from .nato import phonetic, toml_dumps
 
-
 PREFERENCE_FILE_NAME = "followthegreens.prf"  # followthegreens.toml
 STATS_FILE_NAME = "ftgstats.txt"
 VERSION = "VERSION"
@@ -752,12 +751,8 @@ VERSION = "{__VERSION__}"
             runway = self.airport.onRunway(pos, width=RUNWAY_BUFFER_WIDTH, heading=hdg)  # RUNWAY_BUFFER_WIDTH either side of runway, return [True,Runway()] or Error(None)
 
         self.lights = LightString(
-                airport=self.airport,
-                aircraft=self.aircraft, ui=self.ui,
-                preferences=self.prefs,
-                has_light=has_light,
-                use_taxiway_lights=self.use_taxiway_lights,
-                fr=self.fr)
+            airport=self.airport, aircraft=self.aircraft, ui=self.ui, preferences=self.prefs, has_light=has_light, use_taxiway_lights=self.use_taxiway_lights, fr=self.fr
+        )
         self.lights._days = self.dayOfYear()
         self.lights.populate(ftg=self, onRunway=runway is not None)
         if len(self.lights.lights) == 0:
