@@ -123,12 +123,15 @@ class FeatureCollection:
     def __str__(self):
         return json.dumps(self.featureCollection())
 
-    def save(self, filename):
+    def save(self, filename) -> bool:
         try:
             with open(filename, "w") as fp:
                 json.dump(self.featureCollection(), fp, indent=2)
+            return True
         except Exception as e:
-            print(e)
+            with open(filename, "w") as fp:
+                print(e, file=fp)
+            return False
 
 
 class Point(Feature):

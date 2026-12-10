@@ -37,7 +37,7 @@ class UI_BUTTON(Enum):
     NEWGREENS = ("New greens", FTG_COMMANDS.NEWGREENS)  # new greens/route requested, continue
 
 
-RABBIT_SPEEDS = {"no rabbit": 0.00, "slow": 1.00, "medium": 0.50, "fast": 0.16}
+RABBIT_SPEEDS = {"no rabbit": 0.00, "slow": 8.0, "medium": 5.0, "fast": 3.0}
 
 
 class UIIM:

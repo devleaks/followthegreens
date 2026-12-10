@@ -66,14 +66,16 @@ preference redefines it.
 
 1. `LOGGING_LEVEL`: Controls the amount of information that is written into Follow the greens log file. The lower the level, the more information gets written.
 1. `DISTANCE_BETWEEN_GREEN_LIGHTS`: Distance between taxiway center lights (expressed in meters.)
-1. `RABBIT_SPEED`: Rabbit speed, including completely disabled by setting the speed to `0`. (Expressed in fraction of a second; would be the same for all aicrafts.)
-1. `RABBIT_LENGTH`: Rabbit length (would be the same for all aicrafts.)
-1. `LIGHTS_AHEAD`: Number of lights lit ahead of the rabbit. 0 light means all lights are lit.
+1. `RABBIT_SPEED`: Rabbit speed, including completely disabled by setting the speed to `0`. (Expressed in seconds; would be the same for all aicrafts.)
+1. `RABBIT_LENGTH`: Rabbit length (would be the same for all aicrafts, expressed in METERS (in front of aircraft).)
+1. `LIGHTS_AHEAD`: Number of lights lit ahead of the rabbit. 0 light means all lights are lit until the next stop.
 1. `DISTANCE_BETWEEN_LIGHTS`: Distance between lights when illuminating the whole taxiway network (Show taxiway, expressed in meters.).
 1. `DISTANCE_BETWEEN_STOPLIGHTS` (in meters, a small distance like 1 (dense) to 3 (loose) meters.)
 1. `ADD_WIGWAG`: Adds a «wigwag» light on the side of stop bar if the stop bar is guarding a runway.
 1. `USE_THRESHOLD`: Boolean true/false. Use runway threshold if available rather than runway edge.
     (An additional fictional threshold is added about 50-200m (depending on runway length) inside the runway if no threshold distance is available for the runway.)
+
+`RABBIT_LENGTH` and `DISTANCE_BETWEEN_GREEN_LIGHTS` determine the number of lights of the rabbit. `RABBIT_SPEED` is the time, in seconds, it takes for the rabbit to run its entire length.
 
 
 # Preferences for Airports

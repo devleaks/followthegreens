@@ -6,9 +6,10 @@ POINT_COUNTS 0 0 0 0
 
 ATTR_LOD 0 3000
 
-LIGHT_PARAM spot_params_bb_day_pm 0 0.20 0 0.0 1.0 0.26 40000cd 0 0 0 1
-LIGHT_PARAM spot_params_sp_day_pm 0 0.30 0 0.0 1.0 0.26 1 6000cd 0 0 0 1
+# LIGHT_PARAM_DEF spot_params_bb_day_pm 8 R G B INTENSITY DX DY DZ WIDTH
+LIGHT_PARAM spot_params_bb_day_pm -0.05 0.01 0.07 0.0 1.0 0.26 10000cd 0 0 0 1
+LIGHT_PARAM spot_params_bb_day_pm 0.05 0.01 0.07 0.0 1.0 0.26 10000cd 0 0 0 1
 
-# Night.
-# LIGHT_PARAM spot_params_bb_day_pm 0 0.20 0 0.0 1.0 0.26 3000cd 0 0 0 1
-# LIGHT_PARAM spot_params_sp_day_pm 0 0.30 0 0.0 1.0 0.26 1 600cd 0 0 0 1
+# Position for light off:
+# LIGHT_NAMED taxi_g -0.05 0.01 0.07
+

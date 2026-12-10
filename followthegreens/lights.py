@@ -429,18 +429,11 @@ class LightString:
         # PREFERENCES
         #
         # manages hierarchy aircraft -> airport -> global (-> default)
-        # distance_between_green_lights
         #
-        # starts with global default value
-        self.distance_between_green_lights = get_global("DISTANCE_BETWEEN_GREEN_LIGHTS", self.prefs)  # this never changes
-        self.distance_between_green_lights_from = "global"
-        # has it been set at airport level, may be forced by Cursor needs?
-        if airport.distance_between_green_lights_pref:
-            self.distance_between_green_lights = airport.distance_between_green_lights
-            self.distance_between_green_lights_from = "airport"
-        logger.debug(f"distance_between_green_lights {self.distance_between_green_lights}m (from {self.distance_between_green_lights_from})")
-
+        # S H O W   T A X I W A Y
+        #
         # distance_between_taxiway_lights / DISTANCE_BETWEEN_LIGHTS
+        # this is used by Show Taxiway procedure
         #
         # starts with global default value
         self.distance_between_taxiway_lights = get_global("DISTANCE_BETWEEN_LIGHTS", self.prefs)  # this never changes
@@ -452,6 +445,21 @@ class LightString:
                 self.distance_between_taxiway_lights_from = "airport"
         logger.debug(f"distance_between_taxiway_lights {self.distance_between_taxiway_lights}m (from {self.distance_between_taxiway_lights_from})")
 
+        #
+        # F O L L O W   T H E   G R E E N S
+        #
+        # distance_between_green_lights
+        # this is used by Follow the greens procedure
+        #
+        # starts with global default value
+        self.distance_between_green_lights = get_global("DISTANCE_BETWEEN_GREEN_LIGHTS", self.prefs)  # this never changes
+        self.distance_between_green_lights_from = "global"
+        # has it been set at airport level, may be forced by Cursor needs?
+        if airport.distance_between_green_lights_pref:
+            self.distance_between_green_lights = airport.distance_between_green_lights
+            self.distance_between_green_lights_from = "airport"
+        logger.debug(f"distance_between_green_lights {self.distance_between_green_lights}m (from {self.distance_between_green_lights_from})")
+
         # Options
         self.lead_off_lights = int(float(get_global("LEAD_OFF_RUNWAY_DISTANCE", preferences=self.prefs)) / self.distance_between_green_lights)
         self.rwy_twy_lights = self.lead_off_lights  # initial valu
@@ -460,7 +468,7 @@ class LightString:
         self.distance_between_stoplights = get_global("DISTANCE_BETWEEN_STOPLIGHTS", preferences=self.prefs)
         self.min_segments_before_hold = get_global("MIN_SEGMENTS_BEFORE_HOLD", preferences=self.prefs)
 
-        # rabbit_length
+        # rabbit_length (in distance, meters)
         #
         # starts with global default value
         self.rabbit_length = get_global("RABBIT_LENGTH", self.prefs)  # this never changes
@@ -473,42 +481,55 @@ class LightString:
         # has it been set at aircraft level?
         if aircraft.hasPreferences():
             if aircraft.rabbit_length_pref:
-                self.rabbit_length = int(aircraft.rabbit_length / self.distance_between_green_lights)
-                logger.debug(f"rabbit_length physical units: {aircraft.rabbit_length}m")
-                if self.rabbit_length == 0 and aircraft.rabbit_length > 0:
-                    logger.debug(f"rabbit_length set to at least {HARDCODED_MIN_RABBIT_LENGTH} lights")
-                    self.rabbit_length = HARDCODED_MIN_RABBIT_LENGTH
+                self.rabbit_length = aircraft.rabbit_length
                 self.rabbit_length_from = "aircraft"
+        # was it set at UI level?
         if ui.advanced_options:
-            self.rabbit_length = ui.rabbit_length
-            self.rabbit_length_from = "ui"
-        logger.debug(f"rabbit_length {self.rabbit_length} (from {self.rabbit_length_from})")
-        self.num_rabbit_lights = self.rabbit_length  # can be 0, this adjusts with acf speed
-        if self.num_rabbit_lights > 0:
-            self.num_rabbit_lights = max(HARDCODED_MIN_RABBIT_LENGTH, self.num_rabbit_lights)
+            self.rabbit_length = ui.rabbit_length * self.distance_between_green_lights  # user supplies # of lights
+            self.rabbit_length_from = "user"
 
-        # rabbit_speed
+        # >>> num_rabbit_lights is what is used by the flight loop
+        self.num_rabbit_lights = int(self.rabbit_length / self.distance_between_green_lights)  # this adjusts with acf speed
+        if self.num_rabbit_lights == 0 and self.rabbit_length > 0:
+            logger.debug(f"rabbit_length set to at least {HARDCODED_MIN_RABBIT_LENGTH} lights")
+            self.num_rabbit_lights = HARDCODED_MIN_RABBIT_LENGTH
+        logger.debug(f"rabbit_length {self.rabbit_length}m (from {self.rabbit_length_from}), {self.num_rabbit_lights} lights")
+        self.base_num_lights = self.num_rabbit_lights
+
+        # rabbit_speed (in seconds)
         #
         # starts with global default value
-        self.rabbit_speed = get_global("RABBIT_SPEED", self.prefs)  # this never changes
-        self.rabbit_speed_from = "global"
-        # has it been set at airport level?
-        if airport.hasPreferences():
-            if airport.rabbit_speed_pref:
-                self.rabbit_speed = airport.rabbit_speed
-                self.rabbit_speed_from = "airport"
-        # has it been set at aircraft level?
-        if aircraft.hasPreferences():
-            if aircraft.rabbit_speed_pref:
-                self.rabbit_speed = aircraft.rabbit_speed
-                self.rabbit_speed_from = "aircraft"
-        if ui.advanced_options and ui.rabbit_speed is not None:
-            self.rabbit_speed = ui.rabbit_speed
-            self.rabbit_speed_from = "ui"
-        logger.debug(f"rabbit_speed {self.rabbit_speed} (from {self.rabbit_speed_from})")
-        self.rabbit_duration = self.rabbit_speed  # this adjusts with acf speed
+        self.rabbit_speed = 0
+        self.rabbit_speed_from = "no rabbit"
+        self.rabbit_duration = 0
+        if self.base_num_lights > 0:
+            self.rabbit_speed = get_global("RABBIT_SPEED", self.prefs)  # this never changes
+            self.rabbit_speed_from = "global"
+            # has it been set at airport level?
+            if airport.hasPreferences():
+                if airport.rabbit_speed_pref:
+                    self.rabbit_speed = airport.rabbit_speed
+                    self.rabbit_speed_from = "airport"
+            # has it been set at aircraft level?
+            if aircraft.hasPreferences():
+                if aircraft.rabbit_speed_pref:
+                    self.rabbit_speed = aircraft.rabbit_speed
+                    self.rabbit_speed_from = "aircraft"
+            if ui.advanced_options and ui.rabbit_speed is not None:
+                self.rabbit_speed = ui.rabbit_speed
+                self.rabbit_speed_from = "user"
+            logger.debug(f"rabbit_speed {self.rabbit_speed} (from {self.rabbit_speed_from})")
 
-        self.rabbit_mode = RABBIT_MODE.MED  # default mode on start
+            # >>> rabbit_duration is what is used by the flight loop (= # of frames)
+            default_duration = FTG_SPEED_PARAMS[RABBIT_MODE.MED][2]
+            self.rabbit_duration = default_duration  # this adjusts with acf speed
+            if self.fr > 0 and self.rabbit_speed > 0 and self.base_num_lights > 0:
+                self.rabbit_duration = int(self.fr * self.rabbit_speed / self.base_num_lights)
+                if self.rabbit_duration == 0:
+                    self.rabbit_duration = default_duration
+            logger.debug(f"rabbit_duration {self.rabbit_duration} (frame rate {round(self.fr, 2)} fps)")
+        else:
+            logger.debug("rabbit disabled (no light)")
 
         # lights_ahead
         #
@@ -533,9 +554,9 @@ class LightString:
             self.lights_ahead = ui.lights_ahead
             self.lights_ahead_from = "ui"
         logger.debug(f"lights_ahead {self.lights_ahead} (from {self.lights_ahead_from})")
-        self.num_lights_ahead = self.lights_ahead  # this adjusts with acf speed
+        self.num_lights_ahead = self.lights_ahead
 
-        # when reset
+        # initialisation
         self.new_num_rabbit_lights = self.num_rabbit_lights
         self.new_num_lights_ahead = self.num_lights_ahead
         self.new_rabbit_duration = self.rabbit_duration
@@ -1175,15 +1196,32 @@ class LightString:
         logger.debug(f"reset: {self.lastLit} -> {maxl}")
 
     def newRabbitParameters(self, mode: RABBIT_MODE) -> tuple:
-        # For now, parameters are static, they will become dynamic later
-        # When taxiing fast, make sure enough lights are in front i.e. rabbit length is function of speed?
+        # Adjust rabbit duration and length depending on mode
         adjustment = FTG_SPEED_PARAMS[mode]
-        #          self.num_rabbit_lights,              self.rabbit_duration,            , self.num_lights_ahead
-        new_rl = int(max(self.rabbit_length * adjustment[0], 1)) if self.rabbit_length > 0 else 0
-        new_la = int(max(self.lights_ahead * adjustment[0], 1)) if self.lights_ahead > 0 else 0
-        if self.fr > 0 and len(adjustment) > 2:
-            logger.debug(f"new rabbit duration {round(adjustment[2] /self.fr, 2)} s")
-        return new_rl, - adjustment[2], new_la
+
+        # length (m -> #lights)
+        new_length = self.rabbit_length * adjustment[0]
+        new_numlts = int(new_length / self.distance_between_green_lights)
+        if new_numlts == 0 and new_length > 0:
+            logger.debug(f"rabbit_length set to at least {HARDCODED_MIN_RABBIT_LENGTH} lights")
+            new_numlts = HARDCODED_MIN_RABBIT_LENGTH
+        logger.debug(f"new rabbit length {new_length}m, {new_numlts} lights")
+
+        # speed
+        default_duration = FTG_SPEED_PARAMS[RABBIT_MODE.MED][2]
+        new_speed = self.rabbit_speed * adjustment[1]
+        new_duration = default_duration
+        if self.fr > 0 and new_speed > 0:
+            new_duration = int(self.fr * new_speed / self.base_num_lights)
+            if new_duration == 0:
+                new_duration = default_duration
+                logger.debug(f"new_duration forced to default {new_duration}")
+            else:
+                logger.debug(f"new rabbit duration {new_duration}")
+
+        logger.debug(f"EXPERIMENTAL: new rabbit new_duration computed={new_duration} forced to static={adjustment[2]}, duration={round(adjustment[2] / self.fr, 2)}s")
+        new_duration = adjustment[2]
+        return new_numlts, new_duration, self.lights_ahead
 
     def changeRabbit(self, length: int, duration: float, ahead: int):
         if not self.hasRabbit():
@@ -1233,9 +1271,9 @@ class LightString:
                 self.flrabbit = xp.createFlightLoop(callback=self.rabbitFLCB, phase=xp.FlightLoop_Phase_BeforeFlightModel, refCon=self.refrabbit)
                 xp.scheduleFlightLoop(self.flrabbit, 1.0, 1)  # starts in a second, arbitrary
                 self.rabbitRunning = True
-                logger.debug(f"rabbit started ({self.rabbit_mode})")
+                logger.debug(f"rabbit started ({self.rabbitMode})")
             else:
-                logger.debug(f"rabbit running ({self.rabbit_mode})")
+                logger.debug(f"rabbit running ({self.rabbitMode})")
         else:
             logger.debug("no rabbit requested")
 
@@ -1576,8 +1614,7 @@ class LightString:
 
         self.rabbitIdx += 1
 
-        # negative duration is not limited
-        return self.rabbit_duration  # max(self.rabbit_duration, HARDCODED_MIN_TIME) if self.rabbit_duration > 0 else abs(self.rabbit_duration)
+        return - self.rabbit_duration
 
     # SHOW TAXIWAY NETWORK
     #

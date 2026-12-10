@@ -356,11 +356,6 @@ class INDICATOR(IntEnum):
     EMPTY = 5
 
 
-# These are global default values, only used if no other value if found.
-LIGHTS_AHEAD = 0  # Number of lights in front of rabbit. If 0, lights all lights up to next stopbar or destination.
-RABBIT_LENGTH = 12  # number of lights that blink in front of aircraft
-RABBIT_SPEED = -10  # pulse progression speed for rabbit (negative values are # of frames)
-
 # Rabbit length and speed variation for each indication
 # Base length and speed depends on airport/aircraft
 FTG_SPEED_PARAMS = {  # [#lights_in_rabbit(int), #secs_for_one_light(float)]
@@ -370,6 +365,11 @@ FTG_SPEED_PARAMS = {  # [#lights_in_rabbit(int), #secs_for_one_light(float)]
     RABBIT_MODE.SLOWER: [1, 2, 11],  # slow down (same length, slower)
     RABBIT_MODE.SLOWEST: [0.5, 1.5, 14],  # slow down (short and slow)
 }
+
+# These are global default values, only used if no other value if found.
+LIGHTS_AHEAD = 0  # Number of lights in front of rabbit. If 0, lights all lights up to next stopbar or destination.
+RABBIT_LENGTH = 12 * DISTANCE_BETWEEN_GREEN_LIGHTS # length of rabbit in front of aircraft
+RABBIT_SPEED = 5  # pulse duration in second for whole length
 
 
 # ################################
