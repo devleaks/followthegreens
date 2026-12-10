@@ -571,7 +571,6 @@ class Airport:
                 src = roads.get_vertex(str(e.node_begin))
                 dst = roads.get_vertex(str(e.node_end))
                 if src is not None and dst is not None:
-                    cost = distance(src, dst)
                     edge = Edge(src=src, dst=dst, cost=0.0, direction="oneway" if e.one_way else "twoway", usage="road", name=e.name)
                     roads.add_edge(edge)
                 else:
@@ -593,13 +592,12 @@ class Airport:
         # taxiways
         graph = Graph("taxiways from xplane_airports")
         if self.apt_data is not None:
-            for k, v in self.apt_data.taxi_network.nodes.items():
-                graph.add_vertex(node=str(k), point=Point(float(v.lat), float(v.lon)), usage=v.usage, name=str(k))
+            for k, v in self.apt_data.taxi_network.nodes.items():  # v.usage is class TaxiNodeUsage(Enum) in xplane_airports
+                graph.add_vertex(node=str(k), point=Point(float(v.lat), float(v.lon)), usage=v.usage.value, name=str(k))
             for e in self.apt_data.taxi_network.edges:
                 src = graph.get_vertex(str(e.node_begin))
                 dst = graph.get_vertex(str(e.node_end))
                 if src is not None and dst is not None:
-                    cost = distance(src, dst)
                     edge = Edge(src=src, dst=dst, cost=0.0, direction="oneway" if e.one_way else "twoway", usage="road", name=e.name)
                     edge.width_code = TAXIWAY_WIDTH_CODE(e.icao_width.value if type(e.icao_width) == TAXIWAY_WIDTH_CODE else "C")
                     # Add active
