@@ -20,10 +20,10 @@ followthegreens/cars/xcsl/x-csl-info.info|101
 followthegreens/cars/xcsl/xsb_aircraft.txt|263
 followthegreens/cursor.py|71815
 followthegreens/followthegreens.py|48626
-followthegreens/geo.py|11766
-followthegreens/globals.py|18982
+followthegreens/geo.py|11880
+followthegreens/globals.py|18973
 followthegreens/graph.py|27424
-followthegreens/lights.py|74450
+followthegreens/lights.py|75925
 followthegreens/lights/amber.obj|1877
 followthegreens/lights/green.obj|1817
 followthegreens/lights/lights.png|11640
@@ -34,7 +34,7 @@ followthegreens/lights/red.obj|1817
 followthegreens/lights/runway.obj|147
 followthegreens/lights/taxiway.obj|489
 followthegreens/lights/taxiway_alt.obj|489
-followthegreens/lights/taxiway_pulse.obj|352
+followthegreens/lights/taxiway_pulse.obj|345
 followthegreens/lights/taxiway_red.obj|363
 followthegreens/lights/white.obj|1817
 followthegreens/nato.py|2898
@@ -42,5 +42,5 @@ followthegreens/route.py|67891
 followthegreens/se.py|4896
 followthegreens/showtaxiways.py|3201
 followthegreens/taxi.py|18243
-followthegreens/ui.py|19592
+followthegreens/ui.py|19589
 followthegreens/version.py|128
